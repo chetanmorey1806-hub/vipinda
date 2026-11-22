@@ -1345,6 +1345,35 @@ section {
   place-items: center;
   padding: 60px 16px 80px;
 }
+.lightbox video {
+  max-width: min(1100px, 100%);
+  max-height: calc(100svh - 160px);
+  background: #000;
+}
+.lightbox iframe {
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 9;
+  max-height: calc(100svh - 160px);
+  border: 0;
+  background: #000;
+}
+.play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  padding-left: 4px;
+  background: rgba(11, 10, 9, 0.65);
+  color: #f4eee4;
+  border: 1px solid rgba(244, 238, 228, 0.35);
+  pointer-events: none;
+}
 .lightbox img {
   max-width: min(1100px, 100%);
   max-height: calc(100svh - 160px);
@@ -3002,7 +3031,7 @@ html .dev-credit .dev-name { letter-spacing: 0.02em !important; }
   background: rgba(244, 238, 228, 0.04);
   border: 1px solid rgba(244, 238, 228, 0.08);
 }
-.admin-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.admin-item img, .admin-item video { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: #000; }
 .admin-item-main { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .admin-item-main small { color: #a39b8f; font-size: 0.78rem; }
 .admin-item.working small { color: #ffb81c; }
@@ -3042,7 +3071,28 @@ html .dev-credit .dev-name { letter-spacing: 0.02em !important; }
   background: rgba(244, 238, 228, 0.04);
   border: 1px solid rgba(244, 238, 228, 0.08);
 }
-.admin-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.admin-grid img, .admin-grid video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; background: #000; }
+.admin-thumb { position: relative; }
+.admin-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(11, 10, 9, 0.75);
+  color: #ff6a1a;
+}
+.admin-yt {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(244, 238, 228, 0.04);
+  border: 1px solid rgba(244, 238, 228, 0.08);
+}
+.admin-ok { color: #25d366; font-size: 0.85rem; }
 .admin-grid input { padding: 7px 9px; font-size: 0.8rem; }
 .admin-del {
   padding: 7px;

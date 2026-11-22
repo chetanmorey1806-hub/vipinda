@@ -30,29 +30,25 @@ export const GALLERY = Object.entries(files)
 export const caption = (t, g) => t.gallery.caps[g.key] || g.fallback
 
 // ─────────────────────────────────────────────────────────────
-//  Photos uploaded from the website (/#admin) live in Supabase.
-//  useGallery() = uploaded photos (newest first) + built-in photos.
+//  Photos / videos / YouTube links uploaded from the website (/#admin)
+//  come from the Node.js API (server/). useGallery() = uploaded items
+//  (newest first) + built-in photos.
 // ─────────────────────────────────────────────────────────────
 import { useEffect, useState } from 'react'
-import { supabase } from './supabase'
+import { api } from './api'
 
 const listeners = new Set()
 let uploaded = []
 let loaded = false
 
 export async function refreshUploaded() {
-  if (!supabase) return []
-  const { data, error } = await supabase
-    .from('gallery_photos')
-    .select('id, path, url, caption, created_at')
-    .order('created_at', { ascending: false })
-  if (error) {
-    console.warn('Gallery: could not load uploaded photos —', error.message)
-    return uploaded
+  try {
+    uploaded = await api('/items')
+    loaded = true
+    listeners.forEach((fn) => fn(uploaded))
+  } catch (e) {
+    console.warn('Gallery: could not load uploaded items —', e.message)
   }
-  uploaded = data
-  loaded = true
-  listeners.forEach((fn) => fn(uploaded))
   return uploaded
 }
 
@@ -66,11 +62,25 @@ export function useUploaded() {
   return list
 }
 
-/** Gallery items for display: { src, alt, uploaded } */
+const YT_THUMB = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+
+/**
+ * Gallery items for display:
+ * { src (image or preview), alt, type: 'image' | 'video' | 'youtube', video?, youtube?, uploaded }
+ */
 export function useGallery(t) {
   const up = useUploaded()
   return [
-    ...up.map((p) => ({ src: p.url, alt: p.caption || 'Vipin Tatad', uploaded: true })),
-    ...GALLERY.map((g) => ({ src: g.src, alt: caption(t, g), uploaded: false })),
+    ...up
+      .filter((p) => p.src || p.type === 'video')
+      .map((p) => ({
+        src: p.src || (p.type === 'youtube' ? YT_THUMB(p.youtube_id) : '/favicon.svg'),
+        alt: p.caption || 'Vipin Tatad',
+        type: p.type,
+        video: p.video,
+        youtube: p.youtube_id,
+        uploaded: true,
+      })),
+    ...GALLERY.map((g) => ({ src: g.src, alt: caption(t, g), type: 'image', uploaded: false })),
   ]
 }

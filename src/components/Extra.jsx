@@ -169,6 +169,7 @@ export function Gallery() {
             >
               <Tilt className="shot-tilt" max={8} scale={1}>
                 <img src={g.src} alt={g.alt} loading="lazy" />
+                {g.type !== 'image' && <span className="play-badge" aria-hidden>▶</span>}
                 <span className="shot-cap">{g.alt}</span>
               </Tilt>
             </motion.button>
@@ -186,22 +187,51 @@ export function Gallery() {
             onClick={() => setOpen(null)}
           >
             <AnimatePresence mode="wait">
-              <motion.img
-                key={open}
-                src={PHOTOS[open].src}
-                alt={PHOTOS[open].alt}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-                onClick={(e) => e.stopPropagation()}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -60) go(1)
-                  else if (info.offset.x > 60) go(-1)
-                }}
-              />
+              {PHOTOS[open].type === 'video' ? (
+                <motion.video
+                  key={open}
+                  src={PHOTOS[open].video}
+                  poster={PHOTOS[open].src}
+                  controls
+                  autoPlay
+                  playsInline
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35 }}
+                  onClick={(e) => e.stopPropagation()}
+                />
+              ) : PHOTOS[open].type === 'youtube' ? (
+                <motion.iframe
+                  key={open}
+                  src={`https://www.youtube-nocookie.com/embed/${PHOTOS[open].youtube}?autoplay=1&rel=0`}
+                  title={PHOTOS[open].alt}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35 }}
+                  onClick={(e) => e.stopPropagation()}
+                />
+              ) : (
+                <motion.img
+                  key={open}
+                  src={PHOTOS[open].src}
+                  alt={PHOTOS[open].alt}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35 }}
+                  onClick={(e) => e.stopPropagation()}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60) go(1)
+                    else if (info.offset.x > 60) go(-1)
+                  }}
+                />
+              )}
             </AnimatePresence>
             <p className="lb-cap">
               {PHOTOS[open].alt} <span>{open + 1} / {PHOTOS.length}</span>

@@ -1,0 +1,19 @@
+{
+  "name": "vipin-tatad-api",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gallery upload API (photos, videos, YouTube links) for the Vipin Tatad website",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --env-file=.env app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.11.5"
+  }
+}
