@@ -3,7 +3,9 @@
 //  All page text (English / हिंदी / मराठी) lives in src/strings.js.
 // ─────────────────────────────────────────────────────────────
 // WhatsApp number with country code (91 = India), digits only
-export const WHATSAPP = '917030026920'
+export const WHATSAPP = '917030714046'
+// shown on the page, e.g. "+91 70307 14046"
+export const WHATSAPP_DISPLAY = `+${WHATSAPP.slice(0, 2)} ${WHATSAPP.slice(2, 7)} ${WHATSAPP.slice(7)}`
 
 export const CONTACT = {
   email: 'vipintatad7@gmail.com',
@@ -105,6 +107,7 @@ export const VIDEOS = [
   { id: 'jay-bhim-kadak', title: 'Jay Bhim Kadak', credit: 'Vipin Tatad VIP', kind: 'out', ratio: '16 / 9', duration: '0:21' },
   { id: 'new-maharashtra', title: 'New Maharashtra', credit: 'Vipin Tatad VIP', kind: 'video', ratio: '12 / 5', duration: '1:33' }, // cinematic 2.4:1
   { id: 'inquilab', title: 'Reel 2 — Horizontal', credit: 'Raptoli · Vipin Tatad VIP', kind: 'video', ratio: '16 / 9', duration: '1:19' },
+  { id: 'jhund-theatre', title: 'Jhund — On Stage', credit: 'Jhund promotion · 2022', kind: 'live', ratio: '16 / 9', duration: '0:59' },
 
   // ── vertical: reels row
   {
@@ -115,6 +118,7 @@ export const VIDEOS = [
     ratio: '9 / 16',
     duration: '0:47',
   },
+  { id: 'jhund-live', title: 'Jhund — Live', credit: 'Live performance · Jhund event · 2022', kind: 'live', ratio: '9 / 16', duration: '0:37' },
   { id: 'charchet', title: 'Charchet', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:24' },
   { id: 'reel-1', title: 'Reel 1', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:34' },
   { id: 'reel-2', title: 'Reel 2', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:41' },

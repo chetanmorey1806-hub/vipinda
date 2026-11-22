@@ -14,7 +14,7 @@ const mysql = require('mysql2/promise')
 
 /* ───────────────── config ───────────────── */
 const env = (k, d) => (process.env[k] ?? '').trim() || d
-const ADMIN_EMAIL = env('ADMIN_EMAIL', '').toLowerCase()
+const ADMIN_USER = env('ADMIN_USER', '').toLowerCase()
 const ADMIN_PASSWORD = env('ADMIN_PASSWORD', '')
 const SECRET = env('TOKEN_SECRET', '')
 const UPLOAD_DIR = path.resolve(__dirname, env('UPLOAD_DIR', 'uploads'))
@@ -22,7 +22,7 @@ const MAX_IMAGE_MB = Number(env('MAX_IMAGE_MB', '10'))
 const MAX_VIDEO_MB = Number(env('MAX_VIDEO_MB', '100'))
 const TOKEN_DAYS = 7
 
-const missing = ['ADMIN_EMAIL', 'ADMIN_PASSWORD', 'TOKEN_SECRET', 'DB_USER', 'DB_NAME'].filter((k) => !env(k, ''))
+const missing = ['ADMIN_USER', 'ADMIN_PASSWORD', 'TOKEN_SECRET', 'DB_USER', 'DB_NAME'].filter((k) => !env(k, ''))
 if (missing.length) console.error(`⚠ Missing environment variables: ${missing.join(', ')}`)
 if (SECRET && SECRET.length < 32) console.error('⚠ TOKEN_SECRET should be at least 32 characters long')
 
@@ -69,8 +69,8 @@ const same = (a, b) => {
   return crypto.timingSafeEqual(x, y)
 }
 
-function makeToken(email) {
-  const body = b64(JSON.stringify({ email, exp: Date.now() + TOKEN_DAYS * 864e5 }))
+function makeToken(user) {
+  const body = b64(JSON.stringify({ user, exp: Date.now() + TOKEN_DAYS * 864e5 }))
   return `${body}.${sign(body)}`
 }
 
@@ -80,7 +80,7 @@ function readToken(token) {
   if (!body || !sig || !same(sig, sign(body))) return null
   try {
     const data = JSON.parse(Buffer.from(body, 'base64url').toString())
-    return data.exp > Date.now() && data.email === ADMIN_EMAIL ? data : null
+    return data.exp > Date.now() && data.user === ADMIN_USER ? data : null
   } catch {
     return null
   }
@@ -200,18 +200,18 @@ api.post(
     const ip = req.ip
     if (tooManyFails(ip)) throw new HttpError(429, 'Too many attempts. Try again in 15 minutes.')
     if (missing.length) throw new HttpError(503, 'Server is not configured yet (missing environment variables).')
-    const email = String(req.body?.email || '').trim().toLowerCase()
+    const user = String(req.body?.username || '').trim().toLowerCase()
     const password = String(req.body?.password || '')
-    if (!same(email, ADMIN_EMAIL) || !same(password, ADMIN_PASSWORD)) {
+    if (!same(user, ADMIN_USER) || !same(password, ADMIN_PASSWORD)) {
       noteFail(ip)
-      throw new HttpError(401, 'Wrong email or password.')
+      throw new HttpError(401, 'Wrong username or password.')
     }
     fails.delete(ip)
-    res.json({ token: makeToken(ADMIN_EMAIL), email: ADMIN_EMAIL })
+    res.json({ token: makeToken(ADMIN_USER), username: ADMIN_USER })
   }),
 )
 
-api.get('/me', requireAdmin, (_req, res) => res.json({ email: ADMIN_EMAIL }))
+api.get('/me', requireAdmin, (_req, res) => res.json({ username: ADMIN_USER }))
 
 // multipart: file (image or video), poster (optional image, for videos), caption, width, height
 api.post(

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Reveal, SplitWords } from './Reveal'
-import { CONTACT } from '../data'
+import { CONTACT, WHATSAPP_DISPLAY } from '../data'
 import { useLang } from '../i18n'
 import { WaIcon, waLink, WhatsAppComposer } from './WhatsApp'
 
@@ -56,7 +56,7 @@ export default function Contact() {
             <Reveal delay={0.2}>
               <a className="wa-line" href={waLink(t.wa.quick)} target="_blank" rel="noreferrer">
                 {WaIcon}
-                <span>+91 70300 26920</span>
+                <span>{WHATSAPP_DISPLAY}</span>
               </a>
             </Reveal>
           </div>

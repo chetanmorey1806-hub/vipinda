@@ -76,7 +76,7 @@ export function useAdminRoute() {
 
 export default function Admin({ onClose }) {
   const [state, setState] = useState('loading') // loading | offline | login | in
-  const [email, setEmail] = useState('')
+  const [user, setUser] = useState('')
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -91,7 +91,7 @@ export default function Admin({ onClose }) {
       if (!getToken()) return live && setState('login')
       try {
         const me = await api('/me', { auth: true })
-        if (live) (setEmail(me.email), setState('in'))
+        if (live) (setUser(me.username), setState('in'))
       } catch {
         setToken(null)
         if (live) setState('login')
@@ -130,7 +130,7 @@ export default function Admin({ onClose }) {
       >
         <header className="admin-head">
           <div>
-            <span className="admin-kicker">VIPIN. · Admin{email ? ` · ${email}` : ''}</span>
+            <span className="admin-kicker">VIPIN. · Admin{user ? ` · ${user}` : ''}</span>
             <h2>Gallery manager</h2>
           </div>
           <div className="admin-head-actions">
@@ -147,7 +147,7 @@ export default function Admin({ onClose }) {
 
         {state === 'loading' && <p className="admin-body admin-muted">Loading…</p>}
         {state === 'offline' && <Offline />}
-        {state === 'login' && <Login onDone={(e) => (setEmail(e), setState('in'))} />}
+        {state === 'login' && <Login onDone={(u) => (setUser(u), setState('in'))} />}
         {state === 'in' && <Manager onAuthError={onAuthError} />}
       </motion.div>
     </motion.div>
@@ -172,7 +172,7 @@ function Offline() {
 
 /* ───────────────── login ───────────────── */
 function Login({ onDone }) {
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -182,9 +182,9 @@ function Login({ onDone }) {
     setBusy(true)
     setErr('')
     try {
-      const r = await api('/login', { method: 'POST', body: { email: email.trim(), password } })
+      const r = await api('/login', { method: 'POST', body: { username: username.trim(), password } })
       setToken(r.token)
-      onDone(r.email)
+      onDone(r.username)
     } catch (e) {
       setErr(e.message)
       setBusy(false)
@@ -195,8 +195,17 @@ function Login({ onDone }) {
     <form className="admin-body admin-login" onSubmit={submit}>
       <p className="admin-muted">Log in to add or remove gallery photos and videos.</p>
       <label>
-        <span>Email</span>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" required />
+        <span>Username</span>
+        <input
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+        />
       </label>
       <label>
         <span>Password</span>

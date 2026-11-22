@@ -2608,10 +2608,6 @@ html[lang='mr'] .rotator {
   15% { transform: scale(1.3); }
   28% { transform: scale(1.1); }
 }
-/* light mode: deeper first stop so the gradient stays readable on paper */
-:root[data-theme='light'] .dev-name {
-  background-image: linear-gradient(90deg, #d9480f, #e67700, #d6336c, #7048e8, #d9480f);
-}
 /* credit is always English — keep its spacing in hi/mr too */
 html .dev-credit .dev-by { letter-spacing: 0.22em !important; }
 html .dev-credit .dev-name { letter-spacing: 0.02em !important; }
@@ -3608,3 +3604,74 @@ html .dev-credit .dev-name { letter-spacing: 0.02em !important; }
   .vcard.feat { aspect-ratio: 16 / 10; }
   .vcard.reel .vcard-tag { font-size: 0.58rem; }
 }
+
+/* landscape row: 2 per row, or 3 per row when the count is odd */
+@media (min-width: 961px) {
+  .videos-grid { grid-template-columns: repeat(6, 1fr); }
+  .vcard.feat { grid-column: 1 / -1; }
+  .vcard.wide { grid-column: span 3; }
+  .vcard.wide.w3 { grid-column: span 2; }
+  .vcard.wide.w3 .vcard-title { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+}
+@media (max-width: 960px) and (min-width: 641px) {
+  .vcard.wide.w3:last-child { grid-column: 1 / -1; }
+}
+/* live badge */
+.vcard-tag.live { background: #e63b2e; border-color: #e63b2e; color: #fff; }
+.vcard-tag.live::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ── developer credit: professional, understated ───────────────────────── */
+.dev-credit {
+  margin-top: 26px;
+  padding: 18px var(--gutter) 4px;
+  gap: 6px 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.dev-credit::before { display: none; }
+.dev-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 1px;
+  translate: -50% 0;
+  background: var(--accent);
+  opacity: 0.8;
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dev-credit:hover .dev-line { width: 120px; }
+html .dev-credit .dev-by {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html .dev-credit .dev-name {
+  position: relative;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em !important;
+  color: var(--text);
+  background: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  animation: none;
+  transform: none;
+}
+.dev-credit .dev-name::after {
+  background: var(--accent);
+  height: 1px;
+  bottom: -3px;
+}
+.dev-credit:hover .dev-name { transform: none; }

@@ -178,7 +178,7 @@ export default function Videos() {
 
         <div className="videos-grid">
           {main.map(([v, i], k) => (
-            <VideoCard key={v.id} v={v} i={i} onOpen={setOpen} className={k === 0 ? 'feat' : 'wide'} />
+            <VideoCard key={v.id} v={v} i={i} onOpen={setOpen} className={k === 0 ? 'feat' : `wide ${(main.length - 1) % 2 ? 'w3' : ''}`} />
           ))}
         </div>
 

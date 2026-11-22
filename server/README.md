@@ -38,7 +38,7 @@ cPanel → **Setup Node.js App** → **Create Application**
 
 | Name | Value |
 | --- | --- |
-| `ADMIN_EMAIL` | Vipin's email (login for `/#admin`) |
+| `ADMIN_USER` | login username for `/#admin`, e.g. `vipin` |
 | `ADMIN_PASSWORD` | a long password |
 | `TOKEN_SECRET` | random 64 characters — `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `DB_HOST` | `localhost` |
