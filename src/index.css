@@ -3478,3 +3478,83 @@ html .dev-credit .dev-name { letter-spacing: 0.02em !important; }
   .vplayer { padding: 70px 10px 130px; }
   .vplayer .lb-prev, .vplayer .lb-next { bottom: 120px; }
 }
+
+/* ═════════════════ videos v2: big feature + landscape row + reels row ═════════════════ */
+.videos-grid {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: none;
+}
+.vcard.feat { grid-area: auto; grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.vcard.wide { grid-area: auto; }
+.vcard.feat .vcard-info { left: 28px; bottom: 26px; }
+
+.reels-title {
+  margin-top: clamp(56px, 7vw, 88px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.reels-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+.reels-ic svg { width: 24px; height: 24px; }
+.reels-count {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 106, 26, 0.15);
+  color: var(--accent);
+}
+.reels-row {
+  margin-top: 24px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.vcard.reel { aspect-ratio: 9 / 16; border-radius: 16px; }
+.vcard.reel .vcard-title { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
+.vcard.reel .vcard-credit { font-size: 0.72rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vcard.reel .vcard-play { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+.vcard.reel .vcard-play svg { width: 22px; height: 22px; }
+.vcard.reel .vcard-info { left: 14px; right: 14px; bottom: 14px; }
+.vcard.reel .vcard-tag { top: 12px; left: 12px; font-size: 0.62rem; padding: 5px 9px; }
+.vcard.reel .vcard-time { top: 12px; right: 12px; }
+
+/* tablets & phones: reels become a swipeable strip */
+@media (max-width: 1100px) {
+  .reels-row {
+    grid-auto-columns: clamp(180px, 42vw, 240px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-left: calc(var(--gutter) * -1);
+    margin-right: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 20px;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  .reels-row::-webkit-scrollbar { display: none; }
+  .vcard.reel { scroll-snap-align: start; }
+}
+@media (max-width: 960px) {
+  .videos-grid { grid-template-columns: 1fr 1fr; grid-template-areas: none; }
+  .vcard.feat { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+  .videos-grid { grid-template-columns: 1fr; grid-template-areas: none; }
+  .vcard.feat { aspect-ratio: 16 / 10; }
+  .vcard.reel .vcard-tag { font-size: 0.58rem; }
+}

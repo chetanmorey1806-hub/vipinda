@@ -101,14 +101,12 @@ export const ABOUT_PHOTOS = [
 //  ratio: '16 / 9' for landscape, '9 / 16' for vertical (reels)
 // ─────────────────────────────────────────────────────────────
 export const VIDEOS = [
-  {
-    id: 'jay-bhim-kadak',
-    title: 'Jay Bhim Kadak',
-    credit: 'Vipin Tatad VIP',
-    kind: 'out',
-    ratio: '16 / 9',
-    duration: '0:21',
-  },
+  // ── landscape: music videos (top grid; the first one is shown big)
+  { id: 'jay-bhim-kadak', title: 'Jay Bhim Kadak', credit: 'Vipin Tatad VIP', kind: 'out', ratio: '16 / 9', duration: '0:21' },
+  { id: 'new-maharashtra', title: 'New Maharashtra', credit: 'Vipin Tatad VIP', kind: 'video', ratio: '12 / 5', duration: '1:33' }, // cinematic 2.4:1
+  { id: 'inquilab', title: 'Reel 2 — Horizontal', credit: 'Raptoli · Vipin Tatad VIP', kind: 'video', ratio: '16 / 9', duration: '1:19' },
+
+  // ── vertical: reels row
   {
     id: 'aawaj-kabhi-uthare-kya',
     title: 'Aawaj Kabhi Uthare Kya?',
@@ -117,12 +115,8 @@ export const VIDEOS = [
     ratio: '9 / 16',
     duration: '0:47',
   },
-  {
-    id: 'new-maharashtra',
-    title: 'New Maharashtra',
-    credit: 'Vipin Tatad VIP',
-    kind: 'video',
-    ratio: '12 / 5', // cinematic 2.4:1
-    duration: '1:33',
-  },
+  { id: 'charchet', title: 'Charchet', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:24' },
+  { id: 'reel-1', title: 'Reel 1', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:34' },
+  { id: 'reel-2', title: 'Reel 2', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:41' },
+  { id: 'reel-4', title: 'Reel 4', credit: 'Raptoli · Vipin Tatad VIP', kind: 'reel', ratio: '9 / 16', duration: '0:40' },
 ]

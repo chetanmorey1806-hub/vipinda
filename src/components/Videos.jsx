@@ -152,7 +152,9 @@ export default function Videos() {
   const [open, setOpen] = useState(null)
   const go = useCallback((d) => setOpen((i) => (i === null ? i : (i + d + VIDEOS.length) % VIDEOS.length)), [])
   const close = useCallback(() => setOpen(null), [])
-  const slot = (i) => (i === 0 ? 'feat' : VIDEOS[i].ratio.startsWith('9') ? 'tall' : 'wide')
+  const isVertical = (v) => v.ratio.startsWith('9')
+  const main = VIDEOS.map((v, i) => [v, i]).filter(([v]) => !isVertical(v))
+  const reels = VIDEOS.map((v, i) => [v, i]).filter(([v]) => isVertical(v))
 
   return (
     <section id="videos" className="videos">
@@ -175,10 +177,32 @@ export default function Videos() {
         </div>
 
         <div className="videos-grid">
-          {VIDEOS.map((v, i) => (
-            <VideoCard key={v.id} v={v} i={i} onOpen={setOpen} className={slot(i)} />
+          {main.map(([v, i], k) => (
+            <VideoCard key={v.id} v={v} i={i} onOpen={setOpen} className={k === 0 ? 'feat' : 'wide'} />
           ))}
         </div>
+
+        {reels.length > 0 && (
+          <>
+            <Reveal>
+              <h3 className="reels-title">
+                <span className="reels-ic" aria-hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <path d="M3 8.5h18M8.5 3l2.5 5.5M14 3l2.5 5.5" />
+                    <path d="m10 12 4.5 2.5L10 17z" fill="currentColor" />
+                  </svg>
+                </span>
+                {vt.reels} <span className="reels-count">{reels.length}</span>
+              </h3>
+            </Reveal>
+            <div className="reels-row">
+              {reels.map(([v, i], k) => (
+                <VideoCard key={v.id} v={v} i={k} onOpen={() => setOpen(i)} className="reel" />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
       <AnimatePresence>{open !== null && <Player index={open} onClose={close} onGo={go} />}</AnimatePresence>
