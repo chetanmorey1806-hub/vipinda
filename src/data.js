@@ -15,7 +15,7 @@ export const CONTACT = {
 }
 
 // section ids — labels come from strings.js (nav.*)
-export const NAV = ['about', 'music', 'credits', 'press', 'gallery', 'philosophy', 'contact']
+export const NAV = ['about', 'music', 'videos', 'credits', 'press', 'gallery', 'philosophy', 'contact']
 
 export const LANGUAGES = [
   { word: 'मराठी', label: 'Marathi' },
@@ -93,4 +93,36 @@ export const ABOUT_PHOTOS = [
   { src: '/images/stage-nyf.jpg', pos: '50% 25%' },
   { src: '/images/crowd-clap.jpg', pos: '55% 35%' },
   { src: '/images/mic-bw.jpg', pos: '62% 40%' },
+]
+
+// ─────────────────────────────────────────────────────────────
+//  VIDEOS — files live in public/videos/<id>.mp4 (+ -preview.mp4, .jpg)
+//  kind: 'out' | 'promo' | 'video'  (label translated in strings.js → videos.kinds)
+//  ratio: '16 / 9' for landscape, '9 / 16' for vertical (reels)
+// ─────────────────────────────────────────────────────────────
+export const VIDEOS = [
+  {
+    id: 'jay-bhim-kadak',
+    title: 'Jay Bhim Kadak',
+    credit: 'Vipin Tatad VIP',
+    kind: 'out',
+    ratio: '16 / 9',
+    duration: '0:21',
+  },
+  {
+    id: 'aawaj-kabhi-uthare-kya',
+    title: 'Aawaj Kabhi Uthare Kya?',
+    credit: 'Raptoli presents · Music by Saket Kanetkar · Written & performed by Vipin Tatad VIP',
+    kind: 'promo',
+    ratio: '9 / 16',
+    duration: '0:47',
+  },
+  {
+    id: 'new-maharashtra',
+    title: 'New Maharashtra',
+    credit: 'Vipin Tatad VIP',
+    kind: 'video',
+    ratio: '12 / 5', // cinematic 2.4:1
+    duration: '1:33',
+  },
 ]

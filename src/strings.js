@@ -11,7 +11,7 @@ export const LANGS = [
 ]
 
 const en = {
-  nav: { home: 'Home', about: 'About', music: 'Music', credits: 'Credits', press: 'Press', gallery: 'Gallery', philosophy: 'Philosophy', contact: 'Contact' },
+  nav: { home: 'Home', about: 'About', music: 'Music', videos: 'Videos', credits: 'Credits', press: 'Press', gallery: 'Gallery', philosophy: 'Philosophy', contact: 'Contact' },
   hero: {
     location: 'Maharashtra, India',
     aka: 'aka VIP',
@@ -72,6 +72,16 @@ const en = {
     para: 'Raptoli presents चर्चेत (Charchet), the latest Marathi hip-hop drop from Vipin Tatad (VIP) — a street-level crew anthem shot in the lanes it speaks for. Streaming now on the Raptoli YouTube channel.',
     watch: 'Watch on YouTube',
   },
+  videos: {
+    eyebrow: 'Videos & Visuals',
+    h1: 'Watch',
+    h2: 'the story',
+    lead: 'Music videos, teasers and visuals — written, performed and shaped by Vipin.',
+    kinds: { out: 'Out Now', promo: 'Teaser', video: 'Music Video' },
+    play: 'Play',
+    close: 'Close',
+    youtube: 'More on YouTube',
+  },
   credits: {
     eyebrow: 'Film & OTT Credits',
     h1: 'On the',
@@ -120,6 +130,7 @@ const en = {
       crew: 'Vipin with his crew on a smoky stage',
       'stage-nyf': 'Live performance at a youth festival',
       'release-poster': 'चर्चेत — out now on Raptoli',
+      'aawaj-kabhi-uthare-kya': 'Aawaj Kabhi Uthare Kya? — Raptoli presents',
       'stage-blue': 'Vipin mid-performance under blue light',
       'stage-white': 'Vipin performing in white',
       'portrait-bw': 'Black and white portrait of Vipin',
@@ -206,7 +217,7 @@ const en = {
 }
 
 const hi = {
-  nav: { home: 'होम', about: 'परिचय', music: 'संगीत', credits: 'क्रेडिट्स', press: 'प्रेस', gallery: 'गैलरी', philosophy: 'विचार', contact: 'संपर्क' },
+  nav: { home: 'होम', about: 'परिचय', music: 'संगीत', videos: 'वीडियो', credits: 'क्रेडिट्स', press: 'प्रेस', gallery: 'गैलरी', philosophy: 'विचार', contact: 'संपर्क' },
   hero: {
     location: 'महाराष्ट्र, भारत',
     aka: 'उर्फ़ VIP',
@@ -267,6 +278,16 @@ const hi = {
     para: 'Raptoli पेश करता है चर्चेत — विपिन (VIP) का नया मराठी हिप-हॉप गाना। गलियों की आवाज़, उन्हीं गलियों में शूट किया गया क्रू एंथम। अब Raptoli YouTube चैनल पर।',
     watch: 'YouTube पर देखें',
   },
+  videos: {
+    eyebrow: 'वीडियो और विज़ुअल्स',
+    h1: 'देखिए',
+    h2: 'कहानी',
+    lead: 'म्यूज़िक वीडियो, टीज़र और विज़ुअल्स — विपिन द्वारा लिखे, परफ़ॉर्म किए और गढ़े गए।',
+    kinds: { out: 'अब उपलब्ध', promo: 'टीज़र', video: 'म्यूज़िक वीडियो' },
+    play: 'चलाएँ',
+    close: 'बंद करें',
+    youtube: 'YouTube पर और देखें',
+  },
   credits: {
     eyebrow: 'फ़िल्म और OTT क्रेडिट्स',
     h1: 'बड़े',
@@ -315,6 +336,7 @@ const hi = {
       crew: 'धुएँ भरे मंच पर अपने क्रू के साथ',
       'stage-nyf': 'यूथ फ़ेस्टिवल में लाइव परफ़ॉर्मेंस',
       'release-poster': 'चर्चेत — अब Raptoli पर',
+      'aawaj-kabhi-uthare-kya': 'आवाज़ कभी उठा रे क्या? — Raptoli प्रस्तुत',
       'stage-blue': 'नीली रोशनी में परफ़ॉर्मेंस',
       'stage-white': 'सफ़ेद लिबास में परफ़ॉर्म करते विपिन',
       'portrait-bw': 'विपिन का ब्लैक एंड व्हाइट पोर्ट्रेट',
@@ -401,7 +423,7 @@ const hi = {
 }
 
 const mr = {
-  nav: { home: 'होम', about: 'परिचय', music: 'संगीत', credits: 'क्रेडिट्स', press: 'प्रेस', gallery: 'गॅलरी', philosophy: 'विचार', contact: 'संपर्क' },
+  nav: { home: 'होम', about: 'परिचय', music: 'संगीत', videos: 'व्हिडिओ', credits: 'क्रेडिट्स', press: 'प्रेस', gallery: 'गॅलरी', philosophy: 'विचार', contact: 'संपर्क' },
   hero: {
     location: 'महाराष्ट्र, भारत',
     aka: 'उर्फ VIP',
@@ -462,6 +484,16 @@ const mr = {
     para: 'Raptoli सादर करत आहे चर्चेत — विपिन (VIP) चे नवे मराठी हिप-हॉप गाणे. गल्लीचा आवाज, त्याच गल्ल्यांमध्ये चित्रित केलेले क्रू अँथम. आता Raptoli YouTube चॅनेलवर.',
     watch: 'YouTube वर पाहा',
   },
+  videos: {
+    eyebrow: 'व्हिडिओ आणि व्हिज्युअल्स',
+    h1: 'पाहा',
+    h2: 'कथा',
+    lead: 'म्युझिक व्हिडिओ, टीझर आणि व्हिज्युअल्स — विपिनने लिहिलेले, सादर केलेले आणि घडवलेले.',
+    kinds: { out: 'आता उपलब्ध', promo: 'टीझर', video: 'म्युझिक व्हिडिओ' },
+    play: 'प्ले करा',
+    close: 'बंद करा',
+    youtube: 'YouTube वर आणखी पाहा',
+  },
   credits: {
     eyebrow: 'चित्रपट व OTT क्रेडिट्स',
     h1: 'मोठ्या',
@@ -510,6 +542,7 @@ const mr = {
       crew: 'धुराने भरलेल्या मंचावर क्रूसोबत',
       'stage-nyf': 'युथ फेस्टिव्हलमधील लाइव्ह सादरीकरण',
       'release-poster': 'चर्चेत — आता Raptoli वर',
+      'aawaj-kabhi-uthare-kya': 'आवाज कभी उठा रे क्या? — Raptoli प्रस्तुत',
       'stage-blue': 'निळ्या प्रकाशात सादरीकरण',
       'stage-white': 'पांढऱ्या पोशाखात सादरीकरण करताना विपिन',
       'portrait-bw': 'विपिनचे ब्लॅक अँड व्हाइट पोर्ट्रेट',

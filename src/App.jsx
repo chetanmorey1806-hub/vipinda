@@ -8,6 +8,7 @@ import { About, Music, Credits, Beyond, Philosophy, Live } from './components/Se
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { Release, Press, Gallery } from './components/Extra'
+import Videos from './components/Videos'
 import { useLang, markIntroDone } from './i18n'
 import { WhatsAppFab } from './components/WhatsApp'
 import { Cursor, useMagnetic } from './components/FX'
@@ -53,6 +54,7 @@ export default function App() {
           <About />
           <Music />
           <Release />
+          <Videos />
           <Marquee variant="accent" speed={22} items={['Jhund', 'Nagraj Manjule', 'Netflix', 'Murder In a Courtroom', 'Title Rap']} />
           <Credits />
           <Press />

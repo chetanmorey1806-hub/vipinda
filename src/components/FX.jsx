@@ -163,7 +163,7 @@ export function Cursor() {
       setHidden(false)
       const t = e.target
       if (!(t instanceof Element)) return
-      if (t.closest('.shot, .ring-card, .ribbon-item, .poster, .hero-photo')) setMode('view')
+      if (t.closest('.shot, .ring-card, .ribbon-item, .poster, .hero-photo, .vcard')) setMode('view')
       else if (t.closest('a, button, input, textarea, [role="option"], label')) setMode('link')
       else setMode('')
     }

@@ -130,9 +130,9 @@ const I = {
 
 export function MobileDock() {
   const { t } = useLang()
-  const active = useActiveSection(['top', 'about', 'music', 'release', 'credits', 'press', 'beyond', 'gallery', 'philosophy', 'live', 'contact'], [t])
+  const active = useActiveSection(['top', 'about', 'music', 'release', 'videos', 'credits', 'press', 'beyond', 'gallery', 'philosophy', 'live', 'contact'], [t])
   // map every section to one of the four tabs
-  const tab = { top: 'top', about: 'top', music: 'music', release: 'music', credits: 'music', press: 'music', beyond: 'gallery', gallery: 'gallery', philosophy: 'gallery', live: 'contact', contact: 'contact' }[active] || 'top'
+  const tab = { top: 'top', about: 'top', music: 'music', release: 'music', videos: 'music', credits: 'music', press: 'music', beyond: 'gallery', gallery: 'gallery', philosophy: 'gallery', live: 'contact', contact: 'contact' }[active] || 'top'
   const items = [
     { id: 'top', label: t.nav.home, icon: I.home },
     { id: 'music', label: t.nav.music, icon: I.music },
