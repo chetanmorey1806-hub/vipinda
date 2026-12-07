@@ -3,8 +3,8 @@
 //  All page text (English / हिंदी / मराठी) lives in src/strings.js.
 // ─────────────────────────────────────────────────────────────
 // WhatsApp number with country code (91 = India), digits only
-export const WHATSAPP = '917030714046'
-// shown on the page, e.g. "+91 70307 14046"
+export const WHATSAPP = '918788594316'
+// shown on the page, e.g. "+91 87885 94316"
 export const WHATSAPP_DISPLAY = `+${WHATSAPP.slice(0, 2)} ${WHATSAPP.slice(2, 7)} ${WHATSAPP.slice(7)}`
 
 export const CONTACT = {

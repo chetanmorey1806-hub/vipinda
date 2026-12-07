@@ -297,9 +297,57 @@ const app = express()
 app.disable('x-powered-by')
 app.set('trust proxy', 1)
 
-// cPanel/Passenger may pass the path with or without the "/api" prefix — accept both.
-app.use('/api', api)
-app.use('/', api)
+// Website on another domain (e.g. Vercel at vipin.globalmediastar.com) may call this API.
+// ALLOWED_ORIGINS = comma-separated list of site addresses; empty = same-domain only.
+const ORIGINS = env('ALLOWED_ORIGINS', '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
+app.use((req, res, next) => {
+  const origin = req.get('origin')
+  if (origin && ORIGINS.includes(origin)) {
+    res.set({
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Max-Age': '86400',
+      Vary: 'Origin',
+    })
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204)
+  next()
+})
+
+// cPanel/Passenger may pass the path with or without the app's URL prefix — accept both.
+const PREFIX = '/' + env('API_PREFIX', 'api').replace(/^\/+|\/+$/g, '')
+app.get([PREFIX, `${PREFIX}/`], (_req, res) => res.json({ ok: true, service: 'vipin-gallery-api' }))
+app.use(PREFIX, api)
+
+// The website itself (built React app) when it is bundled in ./public — one app serves site + API.
+const SITE = path.join(__dirname, 'public')
+if (fs.existsSync(path.join(SITE, 'index.html'))) {
+  app.use(
+    express.static(SITE, {
+      index: 'index.html',
+      setHeaders: (res, file) => {
+        // hashed build files never change; index.html must always be fresh
+        if (file.includes(`${path.sep}assets${path.sep}`)) res.set('Cache-Control', 'public, max-age=31536000, immutable')
+        else if (file.endsWith('.html')) res.set('Cache-Control', 'no-cache')
+      },
+    }),
+  )
+  app.get('*', (req, res, next) => (req.accepts('html') ? res.sendFile(path.join(SITE, 'index.html')) : next()))
+  app.use((_req, res) => res.status(404).send('Not found'))
+} else {
+  // API only (e.g. behind cPanel at /api) — also accept paths without the prefix; root answers health checks.
+  app.get('/', (_req, res) => res.json({ ok: true, service: 'vipin-gallery-api' }))
+  app.use('/', api)
+}
 
 const port = process.env.PORT || 3001
-app.listen(port, () => console.log(`Gallery API listening on ${port}`))
+app.listen(port, '0.0.0.0', async () => {
+  console.log(`Gallery API listening on ${port}`)
+  const c = pool.pool.config.connectionConfig
+  console.log(`Database: ${c.user}@${c.host}:${c.port}/${c.database}`)
+  console.log((await ready) ? 'Database connected ✓' : '⚠ Database NOT connected — check DB_HOST / DB_USER / DB_PASSWORD / DB_NAME')
+})

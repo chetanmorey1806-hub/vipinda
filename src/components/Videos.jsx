@@ -5,6 +5,9 @@ import { useLang } from '../i18n'
 import { Reveal, SplitWords, SectionHead } from './Reveal'
 
 const base = (id) => `/videos/${id}`
+// Full-length videos are big — they can live on another server (VITE_VIDEO_BASE), previews/posters stay here.
+const FULL = (import.meta.env.VITE_VIDEO_BASE || '/videos').replace(/\/+$/, '')
+const full = (id) => `${FULL}/${id}.mp4`
 
 const PlayIcon = (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -121,7 +124,7 @@ function Player({ index, onClose, onGo }) {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
         >
-          <video src={`${base(v.id)}.mp4`} poster={`${base(v.id)}.jpg`} controls autoPlay playsInline />
+          <video src={full(v.id)} poster={`${base(v.id)}.jpg`} controls autoPlay playsInline />
         </motion.div>
       </AnimatePresence>
       <div className="vplayer-cap" onClick={(e) => e.stopPropagation()}>
